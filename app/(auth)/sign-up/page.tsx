@@ -265,7 +265,7 @@ export default function SignUpPage() {
               className="bg-buildstory-500 text-black hover:bg-buildstory-400 h-11 font-medium w-full text-base"
             >
               {loading && <Icon name="progress_activity" className="animate-spin" size="4" />}
-              Verify
+              <span>Verify</span>
             </Button>
           </form>
         </CardContent>
@@ -369,6 +369,7 @@ export default function SignUpPage() {
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {/* Stable label elements let React swap icons even when browser translation wraps their text. */}
         <div className="grid grid-cols-2 gap-3">
           <Button
             variant="outline"
@@ -381,7 +382,7 @@ export default function SignUpPage() {
             ) : (
               <GoogleIcon className="size-5" />
             )}
-            Google
+            <span>Google</span>
           </Button>
           <Button
             variant="outline"
@@ -394,7 +395,7 @@ export default function SignUpPage() {
             ) : (
               <GitHubIcon className="size-5" />
             )}
-            GitHub
+            <span>GitHub</span>
           </Button>
         </div>
 
@@ -448,7 +449,7 @@ export default function SignUpPage() {
             className="bg-buildstory-500 text-black hover:bg-buildstory-400 h-11 font-medium w-full text-base"
           >
             {loading && <Icon name="progress_activity" className="animate-spin" size="4" />}
-            Sign up
+            <span>Sign up</span>
           </Button>
         </form>
 
