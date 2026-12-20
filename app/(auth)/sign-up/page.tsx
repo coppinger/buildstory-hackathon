@@ -223,11 +223,14 @@ export default function SignUpPage() {
     }
   }
 
+  // Browser translation can replace text nodes with markup. Key each screen
+  // and wrap loading button labels so React can reconcile the enclosing elements.
+
   // --- Verification screen ---
 
   if (pendingVerification) {
     return (
-      <Card className="w-full max-w-md bg-transparent shadow-none border-none">
+      <Card key="verification" className="w-full max-w-md bg-transparent shadow-none border-none">
         <CardHeader className="text-center">
           <CardTitle className="font-heading text-4xl text-white">
             Check your email
@@ -265,7 +268,7 @@ export default function SignUpPage() {
               className="bg-buildstory-500 text-black hover:bg-buildstory-400 h-11 font-medium w-full text-base"
             >
               {loading && <Icon name="progress_activity" className="animate-spin" size="4" />}
-              Verify
+              <span>Verify</span>
             </Button>
           </form>
         </CardContent>
@@ -277,7 +280,7 @@ export default function SignUpPage() {
 
   if (step === "username") {
     return (
-      <Card className="w-full max-w-md bg-transparent shadow-none border-none">
+      <Card key="username" className="w-full max-w-md bg-transparent shadow-none border-none">
         <CardHeader className="text-center">
           <CardTitle className="font-heading text-4xl text-white">
             Choose your username
@@ -358,7 +361,7 @@ export default function SignUpPage() {
   // --- Step 2: Create your account ---
 
   return (
-    <Card className="w-full max-w-md bg-transparent shadow-none border-none">
+    <Card key="auth" className="w-full max-w-md bg-transparent shadow-none border-none">
       <CardHeader className="text-center">
         <CardTitle className="font-heading text-4xl text-white">
           Create your account
@@ -381,7 +384,7 @@ export default function SignUpPage() {
             ) : (
               <GoogleIcon className="size-5" />
             )}
-            Google
+            <span>Google</span>
           </Button>
           <Button
             variant="outline"
@@ -394,7 +397,7 @@ export default function SignUpPage() {
             ) : (
               <GitHubIcon className="size-5" />
             )}
-            GitHub
+            <span>GitHub</span>
           </Button>
         </div>
 
@@ -448,7 +451,7 @@ export default function SignUpPage() {
             className="bg-buildstory-500 text-black hover:bg-buildstory-400 h-11 font-medium w-full text-base"
           >
             {loading && <Icon name="progress_activity" className="animate-spin" size="4" />}
-            Sign up
+            <span>Sign up</span>
           </Button>
         </form>
 
