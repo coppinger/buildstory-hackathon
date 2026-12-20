@@ -22,6 +22,12 @@ function read(relPath: string) {
 }
 
 describe("auth redirect contract", () => {
+  it.each(["sign-up", "sign-in"])("waits for Clerk before mounting the %s callback", (route) => {
+    const src = read(`app/(auth)/${route}/sso-callback/page.tsx`);
+
+    expect(src).toMatch(/<ClerkLoaded>\s*<AuthenticateWithRedirectCallback\b[^>]*\/>\s*<\/ClerkLoaded>/);
+  });
+
   describe("sign-up page", () => {
     const src = read("app/(auth)/sign-up/page.tsx");
 

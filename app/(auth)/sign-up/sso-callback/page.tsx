@@ -1,12 +1,14 @@
 "use client";
 
-import { AuthenticateWithRedirectCallback } from "@clerk/nextjs";
+import { AuthenticateWithRedirectCallback, ClerkLoaded } from "@clerk/nextjs";
 
 export default function SSOCallbackPage() {
   return (
-    <AuthenticateWithRedirectCallback
-      signUpForceRedirectUrl="/hackathon"
-      signInForceRedirectUrl="/hackathon"
-    />
+    <ClerkLoaded>
+      <AuthenticateWithRedirectCallback
+        signUpForceRedirectUrl="/hackathon"
+        signInForceRedirectUrl="/hackathon"
+      />
+    </ClerkLoaded>
   );
 }
